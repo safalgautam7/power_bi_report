@@ -1,11 +1,9 @@
 # Understanding the QTD and Running Total Report
 
-**A follow-along guide to the actual measures, calculation groups and model design**
+**Measures, calculation groups and model design**
 
-This guide describes the definitions in `report.SemanticModel/definition`,
-read on 26 November 2026. It explains the existing implementation; it is not
-a proposal to rebuild the report. Creating this document does not change
-either dashboard.
+This guide explains the model definitions in `report.SemanticModel/definition`.
+For setup and data-refresh requirements, see [README.md](README.md).
 
 > **The central idea:** business measures calculate the basic numbers;
 > calculation groups choose **what to calculate**, **which dates to use**,
@@ -28,9 +26,9 @@ either dashboard.
 13. [How each page is connected to the model](#13-how-each-page-is-connected-to-the-model)
 14. [Walk through one table cell](#14-walk-through-one-table-cell)
 15. [Formatting and slicer interactions](#15-formatting-and-slicer-interactions)
-16. [Follow-along learning exercises](#16-follow-along-learning-exercises)
+16. [Explore the model](#16-explore-the-model)
 17. [Maintenance rules and troubleshooting](#17-maintenance-rules-and-troubleshooting)
-18. [A short explanation you can present](#18-a-short-explanation-you-can-present)
+18. [Architecture summary](#18-architecture-summary)
 19. [Where to find the full source](#19-where-to-find-the-full-source)
 
 ---
@@ -73,7 +71,7 @@ The model separates four questions:
 
 | Question | Object that answers it |
 | --- | --- |
-| What business calculation do I want? | `Metric` |
+| Which business calculation is needed? | `Metric` |
 | Current, previous year, difference or growth rate? | `Time Comparison` |
 | Selected quarter, preceding quarters or cumulative dates? | `Period Scope` |
 | Which combinations and labels belong in this company template? | `Template Columns`, `Running Layout` and the retained `Running Columns` |
@@ -1137,10 +1135,9 @@ incompatible Department/Class combination can legitimately produce no sales.
 
 ---
 
-## 16. Follow-along learning exercises
+## 16. Explore the model
 
-Use a copy of the project if you want to experiment. The approved pages do
-not need to be redesigned to learn the model.
+Use a separate working copy for experiments so the report pages remain intact.
 
 ### Exercise 1 — Find the three base formulas
 
@@ -1231,31 +1228,27 @@ Additional rules:
 
 ---
 
-## 18. A short explanation you can present
+## 18. Architecture summary
 
-> “The report uses a sales star schema with Date, Item and Location filtering
-> the sales fact. I kept three base business measures and used Trading Metric
-> as the reporting entry point. Calculation groups select the metric, the
-> date window and the comparison, so I do not need separate measures for
-> every CY/PY/running combination. Two layout groups then arrange those results
-> into the company's QTD and Running Total formats. A separate colour helper
-> handles favourable and unfavourable changes. The running tables use an
-> isolated date list mapped back to the real calendar, which keeps their
-> queries focused without changing the approved QTD page.”
+Date, Item and Location filter the sales fact. Three base business measures
+provide sales, units and transaction counts; `[Trading Metric]` is the reporting
+entry point. Calculation groups select the metric, date window and comparison
+without requiring a separate measure for every CY/PY/running combination.
+Layout groups arrange the results for the QTD and Running Total pages, while
+`[YoY Status]` supplies comparison colours.
 
-For just the running total:
-
-> “For each displayed day, I map it to the selected quarter's calendar date.
-> CALCULATE then evaluates the metric over all dates from quarter start
-> through that day instead of only that day's sales. PY uses the same elapsed
-> window, mapped to comparable ISO dates.”
+For a running-total row, the report maps the displayed day to the selected
+quarter's calendar date. It evaluates the metric from quarter start through
+that day; PY uses the same elapsed window mapped to comparable ISO dates.
+The isolated running-date list keeps these queries focused without filtering
+the QTD page's preceding-quarter values.
 
 ---
 
 ## 19. Where to find the full source
 
 In Desktop, use **Model view → Model explorer** to inspect measures and
-calculation items. File names below are relative to this guide in Documents.
+calculation items. File paths below are relative to this guide in the clone.
 
 | Object | Source file |
 | --- | --- |

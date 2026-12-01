@@ -22,14 +22,12 @@
                     "value": "YoY red when down, green when up  |  YoY % carries an up or down triangle",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
+                      "fontStyle": "italic",
                       "fontSize": "10pt",
-                      "color": "#718187",
-                      "fontWeight": "normal",
-                      "fontStyle": "italic"
+                      "color": "#718187"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               }
             ]
           }

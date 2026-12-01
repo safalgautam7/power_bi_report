@@ -1,6 +1,8 @@
-# Official company template
+# QTD Trading Dashboard layout
 
-Open `report.pbip`, with `report.Report` and `report.SemanticModel` alongside it.
+Open `report.pbip` in Power BI Desktop, keeping `report.Report` and
+`report.SemanticModel` alongside it. See [README.md](README.md) for setup and
+refresh requirements.
 
 ## Current layout
 
@@ -30,13 +32,15 @@ from the imported data, not copied from the template's illustrative figures.
 Quarter selection is synchronized across pages; other slicers do not filter
 one another. Use the right-side chevrons to operate the inline filters.
 
-## Data and validation
+## Data and historical validation
 
-All four Snowflake import partitions, the original local imported cache,
-logo/theme assets and PBIP pointer were preserved byte-for-byte relative to
-the latest backup. No source refresh was issued.
+The report uses four Snowflake import partitions. Imported data is not stored
+in this repository; a fresh clone needs an authorized source refresh before
+values can be checked. Logo and theme assets are part of the project.
 
-Verified using Desktop's local DAX engine:
+The following values were verified against a previous local data snapshot
+using Desktop's DAX engine. They are examples, not guaranteed results after
+refresh:
 
 | Item | Result |
 | --- | ---: |
@@ -53,7 +57,7 @@ Verified using Desktop's local DAX engine:
 
 The physical measure remains named `Transactioncount`; only its displayed
 template caption is `Transaction_count`. There are still five physical
-measures. A fifth calculation group, `Template Columns`, supplies the mixed
+measures. The `Template Columns` calculation group supplies the mixed
 table columns and text captions without creating dozens of measures.
 
 Some older PY periods have incomplete coverage because the imported sales
@@ -62,15 +66,8 @@ The tables include every actual month/week, so their internal scrollbars can
 appear when there are more rows than the illustrative template shows. No
 business rows were suppressed just to reproduce the sample's row count.
 
-The Desktop rendering was inspected and the new TMDL/PBIR definitions were
-structurally validated. Native dropdown arrows, expand/collapse controls,
-and authoring-only controls are Power BI UI, not copied screenshot artwork.
+Native dropdown arrows, expand/collapse controls, and authoring-only controls
+are Power BI UI, not copied screenshot artwork.
 The browser full-screen notification in the reference is not report content.
-Final corporate pixel-level approval remains a visual review task.
-
-## Latest backup
-
-`report_before_official_template_20261125T114055Z` contains the complete saved
-project immediately before this template revision, including the local cache
-and a SHA-256 manifest. `report_backup_20261125T111221Z` is the original
-pre-build backup. Close Desktop before restoring all three linked components.
+Review the layout in Desktop when checking it against the company template;
+historical local caches and backups are not included in the clone.

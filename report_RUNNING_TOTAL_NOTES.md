@@ -1,15 +1,14 @@
-# Running Total — company template revision
+# Running Total page
 
-Open the existing `report.pbip`, then select **Running Total**.
+Open `report.pbip` in Power BI Desktop and select **Running Total**. See
+[README.md](README.md) for first-time setup and data-refresh requirements.
 
-## Scope protection
+## Relationship to other pages
 
-The approved **QTD Trading Dashboard** page was not edited. Its entire page
-directory, every other existing page, report-level settings, themes, logo
-resources and the PBIP pointer remain byte-for-byte unchanged against the
-pre-edit backup. All existing physical measures, calculation items and
-Snowflake import partitions were preserved. The original local imported
-cache was not overwritten by the file edits.
+The **Running Total** layout is separate from the **QTD Trading Dashboard**.
+It reuses the existing business measures and comparison logic, with dedicated
+running-page helpers. Changes to this layout should not inadvertently alter
+the QTD page or its preceding-quarter calculations.
 
 ## Format
 
@@ -23,7 +22,7 @@ cache was not overwritten by the file edits.
   `Running Total – Units (CY vs PY)`.
 - Day-of-quarter X axes; Net Sales in millions, Units in thousands.
   Current Year is solid teal; Past Year is dashed orange. Each chart has a
-  dotted reporting-cutoff marker, captioned `today` as in the supplied format.
+  dotted reporting-cutoff marker, captioned `today` in the reference layout.
 - Two tables headed `Net Sales – Running Total` and `Units – Running Total`.
   Each has exactly **Date, CY Value, CY Run Tot, PY Run Tot, YoY %**.
 - Dates use `dd MMM`; values use whole-number display formatting; YoY % uses
@@ -32,11 +31,11 @@ cache was not overwritten by the file edits.
   aligned rectangular panels. Tables scroll internally for additional days.
 
 Browser fullscreen buttons, navigation arrows and browser scrollbars in the
-reference screenshot are not report artwork and were not drawn into the page.
+layout reference are not report artwork.
 
 ## Data semantics
 
-The screenshot is a layout reference, not a source of financial figures.
+The layout reference is not a source of financial figures.
 Daily values and running totals come from the existing transaction-date model.
 PY retains the existing ISO-comparable-date mapping.
 
@@ -46,7 +45,7 @@ the sample line's shape. The cutoff marker represents the selected quarter's
 reporting-through day, not an invented interior point. It is at quarter end
 for a completed historical quarter such as the default 2026 Q1.
 
-Only additive, running-page helpers were introduced:
+Running-page helper objects include:
 
 - Hidden day-of-quarter/cutoff/quarter-length columns.
 - `Running Layout` calculation group for the chart series and four table
@@ -56,11 +55,11 @@ Only additive, running-page helpers were introduced:
   This bounds each daily table to the selected quarter without changing the
   QTD page's current/preceding-quarter behaviour.
 
-## Validation
+## Historical validation example
 
-Microsoft's TMDL serializer parsed the model and the new PBIR files passed
-published JSON schemas. Existing saved Desktop 2.15 visual definitions were
-preserved, not downgraded. Desktop's local DAX engine verified:
+The following values were checked against a previously imported local snapshot
+using Desktop's DAX engine. They are **not included in a fresh clone** and may
+differ when the source data is refreshed:
 
 | Check | Result |
 | --- | ---: |
@@ -75,14 +74,7 @@ preserved, not downgraded. Desktop's local DAX engine verified:
 | Date rows selected for 2026 Q1 | 90 |
 | Formatted table grid cells for 2026 Q1 | 360 |
 
-Also checked: a negative daily running comparison returns red, a positive one
-green; Q4 chart results are blank after reporting day 49 for both series.
-The new objects were calculated in memory for testing, with no Snowflake
-refresh. Save in Desktop after reviewing to persist its updated local cache.
-
-## Backup
-
-`report_before_running_template_20261126T040254Z` contains the complete saved
-project immediately before this change, including a SHA-256 manifest and the
-original cache. Close Desktop before restoring the three linked components
-(`report.pbip`, `report.Report`, `report.SemanticModel`) together.
+In that snapshot, a negative daily running comparison displayed red and a
+positive one green. Q4 chart results were blank after reporting day 49 for
+both series. Check these behaviours against the current dataset after refresh;
+the historical local cache and backups are not included in the repository.
