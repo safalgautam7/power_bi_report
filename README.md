@@ -36,7 +36,8 @@ does not upload a working project.
    Account/network restrictions or your organization's VPN may apply. The
    configured warehouse, database and views must be available to that account.
 5. Refresh the model to import the business data and calculate helper objects.
-6. Check the report pages, consult the architecture guide and save the project.
+6. Check all three pages—QTD Trading Dashboard, Running Total and Department
+   Analysis—consult the architecture guide and save the project.
 
 ### Important: Git stores definitions, not the imported data
 
